@@ -9,7 +9,7 @@ sys.setrecursionlimit(20000)
 
 st.set_page_config(page_title="Analisis Algoritma Segitiga", layout="wide")
 
-st.title("🔺 Perbandingan Algoritma Segitiga Bintang")
+st.title("Perbandingan Algoritma Segitiga Bintang")
 st.markdown("**Rekursif vs Iteratif**")
 
 # Fungsi-fungsi algoritma
@@ -53,7 +53,7 @@ def ukur_waktu(func, n, repeat=100):
     return total / repeat
 
 # Sidebar untuk input
-st.sidebar.header("⚙️ Pengaturan")
+st.sidebar.header("Pengaturan")
 n = st.sidebar.number_input(
     "Masukkan nilai n (ukuran segitiga):",
     min_value=1,
@@ -67,7 +67,7 @@ show_triangle = st.sidebar.checkbox("Tampilkan bentuk segitiga", value=True)
 show_comparison = st.sidebar.checkbox("Tampilkan perbandingan grafik", value=True)
 
 # Tab layout
-tab1, tab2, tab3 = st.tabs(["📊 Analisis Waktu", "🔺 Visualisasi Segitiga", "📈 Perbandingan Grafik"])
+tab1, tab2, tab3 = st.tabs(["Analisis Waktu", "Visualisasi Segitiga", "Perbandingan Grafik"])
 
 # Tab 1: Analisis Waktu
 with tab1:
@@ -76,13 +76,13 @@ with tab1:
     col1, col2 = st.columns(2)
     
     with col1:
-        st.subheader("⚙️ Algoritma Rekursif")
+        st.subheader("Algoritma Rekursif")
         with st.spinner("Menghitung waktu rekursif..."):
             waktu_rekursif = hitung_waktu_rekursif(n)
         st.metric("Running Time", f"{waktu_rekursif:.8f} detik")
     
     with col2:
-        st.subheader("🔄 Algoritma Iteratif")
+        st.subheader("Algoritma Iteratif")
         with st.spinner("Menghitung waktu iteratif..."):
             waktu_iteratif = hitung_waktu_iteratif(n)
         st.metric("Running Time", f"{waktu_iteratif:.8f} detik")
@@ -92,11 +92,11 @@ with tab1:
     if waktu_rekursif < waktu_iteratif:
         selisih = waktu_iteratif - waktu_rekursif
         persentase = (selisih / waktu_iteratif) * 100
-        st.success(f"✅ Algoritma **Rekursif** lebih cepat {selisih:.8f} detik ({persentase:.2f}% lebih cepat)")
+        st.success(f"Algoritma **Rekursif** lebih cepat {selisih:.8f} detik ({persentase:.2f}% lebih cepat)")
     else:
         selisih = waktu_rekursif - waktu_iteratif
         persentase = (selisih / waktu_rekursif) * 100
-        st.success(f"✅ Algoritma **Iteratif** lebih cepat {selisih:.8f} detik ({persentase:.2f}% lebih cepat)")
+        st.success(f"Algoritma **Iteratif** lebih cepat {selisih:.8f} detik ({persentase:.2f}% lebih cepat)")
 
 # Tab 2: Visualisasi Segitiga
 with tab2:
@@ -107,7 +107,7 @@ with tab2:
             hasil_segitiga = print_hasil(n)
             st.code(hasil_segitiga, language=None)
         else:
-            st.warning(f"⚠️ Nilai n terlalu besar ({n}) untuk ditampilkan. Menampilkan preview 50 baris pertama...")
+            st.warning(f"Nilai n terlalu besar ({n}) untuk ditampilkan. Menampilkan preview 50 baris pertama...")
             hasil_segitiga = print_hasil(50)
             st.code(hasil_segitiga, language=None)
     else:
@@ -148,7 +148,7 @@ with tab3:
             st.pyplot(fig)
             
             # Tabel data
-            st.subheader("📋 Data Running Time")
+            st.subheader("Data Running Time")
             import pandas as pd
             df = pd.DataFrame({
                 'n': n_values,
@@ -161,4 +161,4 @@ with tab3:
 
 # Footer
 st.markdown("---")
-st.markdown("**💡 Catatan:** Algoritma iteratif umumnya lebih efisien untuk kasus sederhana karena tidak memiliki overhead pemanggilan fungsi rekursif.")
+st.markdown("**Catatan:** Algoritma iteratif umumnya lebih efisien untuk kasus sederhana karena tidak memiliki overhead pemanggilan fungsi rekursif.")
